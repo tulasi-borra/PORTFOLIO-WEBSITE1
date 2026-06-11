@@ -1,0 +1,304 @@
+/* ===========================
+   CSS VARIABLES (THEME)
+=========================== */
+:root {
+    --bg-color: #ffffff;
+    --text-color: #222222;
+    --primary-color: #2563eb;
+    --secondary-color: #f4f4f4;
+    --card-bg: #ffffff;
+    --shadow: 0 4px 12px rgba(0,0,0,0.1);
+    --transition: all 0.3s ease;
+}
+
+/* Dark Theme */
+body.dark-mode {
+    --bg-color: #121212;
+    --text-color: #f5f5f5;
+    --primary-color: #60a5fa;
+    --secondary-color: #1e1e1e;
+    --card-bg: #242424;
+    --shadow: 0 4px 12px rgba(255,255,255,0.05);
+}
+
+/* ===========================
+   GLOBAL RESET
+=========================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--bg-color);
+    color: var(--text-color);
+    transition: var(--transition);
+    line-height: 1.6;
+}
+
+/* ===========================
+   HEADER
+=========================== */
+header {
+    background: var(--primary-color);
+    color: white;
+    padding: 1rem;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 1rem;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    opacity: 0.8;
+}
+
+/* ===========================
+   HERO SECTION
+=========================== */
+.hero {
+    min-height: 90vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: linear-gradient(
+        135deg,
+        var(--primary-color),
+        #7c3aed
+    );
+    color: white;
+    padding: 2rem;
+}
+
+.hero-content h1 {
+    font-size: 3rem;
+}
+
+.hero-content p {
+    margin: 1rem 0;
+    font-size: 1.2rem;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    background: white;
+    color: var(--primary-color);
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+}
+
+/* ===========================
+   GRID LAYOUT
+=========================== */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+    padding: 3rem 0;
+}
+
+.grid-layout {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+/* ===========================
+   CARD DESIGN
+=========================== */
+.card {
+    background: var(--card-bg);
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+.card:hover {
+    transform: translateY(-8px);
+}
+
+/* ===========================
+   ABOUT SECTION
+=========================== */
+.about {
+    text-align: center;
+    padding: 4rem 0;
+}
+
+/* ===========================
+   PROJECTS
+=========================== */
+.projects {
+    padding: 4rem 0;
+}
+
+.project-card img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+.project-card h3 {
+    margin: 1rem 0;
+}
+
+/* ===========================
+   SKILLS SECTION
+=========================== */
+.skills {
+    padding: 4rem 0;
+}
+
+.skill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.skill {
+    background: var(--primary-color);
+    color: white;
+    padding: 10px 18px;
+    border-radius: 25px;
+}
+
+/* ===========================
+   CONTACT FORM
+=========================== */
+.contact {
+    padding: 4rem 0;
+}
+
+.contact-form {
+    max-width: 700px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.contact-form input,
+.contact-form textarea {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.contact-form button {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 12px;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+.contact-form button:hover {
+    opacity: 0.9;
+}
+
+/* ===========================
+   FOOTER
+=========================== */
+footer {
+    background: var(--primary-color);
+    color: white;
+    text-align: center;
+    padding: 1rem;
+}
+
+/* ===========================
+   DARK MODE BUTTON
+=========================== */
+.theme-btn {
+    background: white;
+    color: var(--primary-color);
+    border: none;
+    padding: 10px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* ===========================
+   TABLET VIEW
+=========================== */
+@media (min-width: 768px) {
+
+    .hero-content h1 {
+        font-size: 4rem;
+    }
+
+    .grid-layout {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+}
+
+/* ===========================
+   DESKTOP VIEW
+=========================== */
+@media (min-width: 1024px) {
+
+    .grid-layout {
+        grid-template-columns:
+            repeat(3, 1fr);
+    }
+
+    .hero-content h1 {
+        font-size: 5rem;
+    }
+}
+
+/* ===========================
+   MOBILE VIEW
+=========================== */
+@media (max-width: 767px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    nav ul {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-content h1 {
+        font-size: 2rem;
+    }
+}
